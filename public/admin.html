@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/style.css">
+  <title>Admin - Registered Users</title>
+</head>
+<body>
+  <h2>Administrator - All Registered Users</h2>
+  <a href="/dashboard">Back to Dashboard</a>
+  <table border="1" cellpadding="8" style="margin-top: 12px;">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Created At</th>
+      </tr>
+    </thead>
+    <tbody id="usersTableBody"></tbody>
+  </table>
+  <p id="errorMsg"></p>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

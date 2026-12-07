@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Dashboard - University Portal</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="card">
+    <h2>User Dashboard</h2>
+
+    <div id="userDetails" class="profile-box">
+      <p>Loading profile...</p>
+    </div>
+
+    <div id="adminLinkBox" style="display: none; margin-top: 14px; text-align: center;">
+      <a href="/admin">Open Admin Panel &rarr;</a>
+    </div>
+
+    <div id="message"></div>
+
+    <button id="logoutBtn" type="button">Logout</button>
+  </div>
+
+  <script>
+    async function loadUserProfile() {
+      const detailsBox = document.getElementById('userDetails');
+      const adminLinkBox = document.getElementById('adminLinkBox');
+
+      try {
+        const res = await fetch('/api/users/me');
+        if (!res.ok) {
+          window.location.href = '/login';
+          return;
+        }
+
+        const data = await res.json();
+        const user = data.user || data;
+
+        detailsBox.innerHTML = `
+          <p><strong>Name:</strong> ${user.name}</p>
+          <p><strong>Email:</strong> ${user.email}</p>
+          <p><strong>Role:</strong> ${user.role}</p>
+        `;
+
+        if (user.role === 'admin') {
+          adminLinkBox.style.display = 'block';
+        }
+      } catch (err) {
+        detailsBox.innerHTML = '<p>Error loading user profile.</p>';
+      }
+    }
+
+    document.getElementById('logoutBtn').addEventListener('click', async () => {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST' });
+        window.location.href = '/login';
+      } catch (err) {
+        document.getElementById('message').textContent = 'Logout failed.';
+      }
+    });
+
+    loadUserProfile();
+  </script>
+</body>
+</html>
